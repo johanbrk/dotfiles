@@ -62,7 +62,7 @@
 
         # Code completion plugins.
         corfu
-        yasnippet
+        tempel
 
         # Editing plugins.
         wgrep
@@ -125,4 +125,4 @@
       recursive = true;
     };
   };
-  }
+}

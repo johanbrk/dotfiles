@@ -41,3 +41,18 @@
 (use-package move-text
   :config (move-text-default-bindings))
 
+;; Lightweight templating system.
+(use-package tempel
+  :custom (tempel-path (expand-file-name "templates/*.eld" user-emacs-directory))
+
+  :init
+  (defun my/tempel-setup-capf ()
+    "Setup tempel as the priority expansion in the local capf."
+    (setq-local completion-at-point-functions (cons 'tempel-expand completion-at-point-functions)))
+
+  :hook ((prog-mode text-mode eglot-managed-mode) . my/tempel-setup-capf)
+
+  :bind (:map tempel-map
+              ("TAB"   . tempel-next)
+              ("S-TAB" . tempel-previous)))
+
