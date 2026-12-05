@@ -86,6 +86,7 @@
   (zoom-ignored-major-modes '(dired-mode
                               dirvish-mode dirvish-directory-view-mode
                               dirvish-misc-mode dirvish-special-preview-mode))
+
   (zoom-size (lambda ()
                (cond
                 ((derived-mode-p 'eat-mode) '(0.618 . 0.382))
@@ -98,6 +99,7 @@
   :config
   (transient-define-prefix my/puni-actions ()
     "Do interactive puni actions."
+    :transient-non-suffix 'leave
     [["Quick Transformations"
       ("z" "Copy list around point, and delete sexp around point."  puni-squeeze)
       ("r" "Replace sexp around point with sexp at/or after point." puni-raise)
@@ -177,6 +179,7 @@ With optional argument FRAME, return the list of buffers of FRAME."
          :state    ,#'consult--buffer-state))
 
     (add-to-list 'consult-buffer-sources 'beframe-consult-source))
+
   :custom
   (beframe-create-frame-scratch-buffer nil))
 
