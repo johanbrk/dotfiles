@@ -83,10 +83,6 @@
   :config (zoom-mode)
 
   :custom
-  (zoom-ignored-major-modes '(dired-mode
-                              dirvish-mode dirvish-directory-view-mode
-                              dirvish-misc-mode dirvish-special-preview-mode))
-
   (zoom-size (lambda ()
                (cond
                 ((derived-mode-p 'eat-mode) '(0.618 . 0.382))
@@ -189,8 +185,5 @@ With optional argument FRAME, return the list of buffers of FRAME."
   :bind (:map dired-mode-map
               ("RET" . dired-find-alternate-file)
               ("a"   . dired-find-file)
-              ("^"   . (lambda () (interactive) (find-alternate-file "..")))))
-
-(use-package dirvish
-  :custom (dirvish-default-layout '(0 0 0.55))
-  :config (dirvish-override-dired-mode))
+              ("^"   . (lambda () (interactive) (find-alternate-file ".."))))
+  :custom (wdired-allow-to-change-permissions t))
