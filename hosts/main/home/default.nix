@@ -20,8 +20,6 @@
       runtimeInputs = [ config.programs.nushell.package ];
       text = /${rootPath}/home/scripts/update-system.nu;
     })
-
-    podman podman-tui
   ];
 
   home.sessionVariables = {

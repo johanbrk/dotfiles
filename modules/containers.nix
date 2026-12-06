@@ -7,7 +7,10 @@
   };
 
   modules.containers.home = {pkgs, ...}: {
-    home.packages = [ pkgs.distroshelf ];
+    home.packages = with pkgs; [
+      distroshelf
+      podman podman-tui
+    ];
 
     programs.distrobox = {
       enable = true;
