@@ -28,7 +28,26 @@
 
   programs.zellij = {
     enable = true;
-    settings.default_shell = "${config.programs.nushell.package}/bin/nu";
+    settings = {
+      default_shell = "${config.programs.nushell.package}/bin/nu";
+      default_mode  = "locked";
+
+      keybinds = {
+        _props = { preset = "default"; };
+
+        unbind = "Ctrl g";
+
+        locked.bind = {
+          _args = [ "Ctrl Alt Shift Super `" ];
+          SwitchToMode = "normal";
+        };
+
+        normal.bind = {
+          _args = [ "Ctrl Alt Shift Super `" ];
+          SwitchToMode = "locked";
+        };
+      };
+    };
   };
 
   # Nushell is my terminal shell.
