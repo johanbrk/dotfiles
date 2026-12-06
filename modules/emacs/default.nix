@@ -1,15 +1,8 @@
 {inputs, ...}: {
-  modules.emacs.nixos = {config, ...}: {
+  modules.emacs.nixos = {...}: {
     # Declare emacs system overlay.
     nixpkgs.overlays = [
       inputs.emacs-overlay.overlays.default
-    ];
-
-    # Emacs directories to persist.
-    environment.persistence."/persistent"
-    .users.${config.stgs.user.name}.directories = [
-      ".config/emacs/elpa"
-      ".config/emacs/persist"
     ];
   };
 
@@ -23,6 +16,19 @@
     home.packages = [
       (pkgs.texlive.withPackages (ps: [ ps.scheme-medium ]))
     ];
+
+    # Emacs directories to persist.
+    home.persistence."/persistent" = {
+      directories = [
+        ".config/emacs/elpa"
+        ".config/emacs/persist"
+      ];
+
+      files = [
+        ".config/emacs/.mc-lists.el" # Multiple cursor function rules.
+        ".config/emacs/bookmarks"    # Saved bookmarks.
+      ];
+    };
 
     # Main gui text editor.
     programs.emacs = {

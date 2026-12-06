@@ -72,10 +72,6 @@
 
         # User files.
         files = [
-          # Important emacs files.
-          ".config/emacs/.mc-lists.el"
-          ".config/emacs/bookmarks"
-
           ".config/nushell/history.txt" # Shell history.
         ];
       };
