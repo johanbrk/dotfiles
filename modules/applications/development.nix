@@ -5,7 +5,6 @@
       typst tinymist
       bash-language-server shellcheck
       vscode-langservers-extracted
-      tealdeer
       pkgs.cbqn-replxx pkgs.bqn386 # BQN and BQN font.
     ];
 
@@ -32,6 +31,11 @@
         http.postBuffer = 10485760; # Set git file size limit in bytes.
       };
     };
+
+    programs.tealdeer.enable = true;
+
+    # Cache for tldr short pages for commands and programs.
+    home.persistence."/persistent".directories = [ ".cache/tealdeer" ];
 
     # Use delta for git diff.
     programs.delta = {
