@@ -10,4 +10,8 @@
 ;; Add syntax highlighting to magit diffs.
 (use-package magit-delta
   :after magit
-  :init (magit-delta-mode))
+  :init (magit-delta-mode)
+
+  :custom
+  (magit-delta-default-dark-theme "base16-stylix")
+  (magit-delta-default-light-theme "base16-stylix"))
