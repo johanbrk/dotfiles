@@ -32,7 +32,10 @@
 
 ;; This package provides semantic region expansion.
 (use-package expand-region
-  :bind ("C-=" . er/expand-region))
+  :config
+  :bind
+  ("C-=" . er/expand-region)
+  ("C-_" . er/contract-region))
 
 ;; An undo-tree for Emacs.
 (use-package vundo
