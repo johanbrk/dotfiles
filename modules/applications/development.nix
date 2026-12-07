@@ -5,7 +5,12 @@
       typst tinymist
       bash-language-server shellcheck
       vscode-langservers-extracted
-      pkgs.cbqn-replxx pkgs.bqn386 # BQN and BQN font.
+
+      cbqn-replxx bqn386 # BQN and BQN font.
+
+      lean4
+      idris2
+      idris2Packages.idris2Lsp idris2Packages.pack
     ];
 
     # Enable direnv to automatically enter nix shell environments.
