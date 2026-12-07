@@ -3,13 +3,12 @@
     home.packages = [
       pkgs.factor-lang
     ];
-  };
 
-  modules.factor-lang.nixos = {config, ...}: {
-    environment.persistence."/persistent"
-    .users.${config.stgs.user.name} = {
+    # Save user vocabularies.
+    home.persistence."/persistent" = {
       directories = [ ".local/share/factor/vocabularies" ];
-      files = [ ".factor-roots" ];
     };
+
+    home.file.".factor-roots".text = "~/.local/share/factor/vocabularies";
   };
 }
