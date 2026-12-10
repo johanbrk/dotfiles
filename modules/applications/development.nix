@@ -7,8 +7,10 @@
       vscode-langservers-extracted
 
       cbqn-replxx bqn386 # BQN and BQN font.
+      j uiua
 
       lean4
+
       idris2
       idris2Packages.idris2Lsp idris2Packages.pack
     ];
