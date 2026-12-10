@@ -57,12 +57,12 @@
 
           ".local/state/wireplumber" # Persist volume information.
 
-          # Stateful data for flatpaks.
+          # Stateful flatpak data.
           ".local/share/flatpak"
           ".var/app"
 
-          ".config/opensnitch"    # Opensnitch-ui configuration.
-          ".librewolf"
+          # Opensnitch-ui configuration.
+          ".config/opensnitch"
 
           ".config/espanso/match/packages"
 

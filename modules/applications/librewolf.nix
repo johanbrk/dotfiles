@@ -1,5 +1,8 @@
 {...}: {
   modules.librewolf.home = {pkgs, inputs, ...}: {
+    # Librewolf/Firefox require their state to be saved to behave.
+    home.persistence."/persistent".directories = [ ".librewolf" ];
+
     programs.librewolf = {
       enable = true;
       package = pkgs.mkBwrapper {
