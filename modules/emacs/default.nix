@@ -19,10 +19,7 @@
 
     # Emacs directories to persist.
     home.persistence."/persistent" = {
-      directories = [
-        ".config/emacs/elpa"
-        ".config/emacs/persist"
-      ];
+      directories = [ ".config/emacs/elpa" ];
 
       files = [
         ".config/emacs/.mc-lists.el" # Multiple cursor function rules.
@@ -45,7 +42,6 @@
         orderless
         puni
         move-text
-        activities
         beframe
 
         # Integration with direnv.
