@@ -6,7 +6,14 @@
       bash-language-server shellcheck
       vscode-langservers-extracted
 
-      cbqn-replxx bqn386 # BQN and BQN font.
+      # BQN and BQN font.
+      # Override bqn to use more modern simd.
+      (cbqn-replxx.overrideAttrs (old: {
+        makeFlags = (old.makeFlags or []) ++ [
+          "has=avx2,bmi2,slow-pdep"
+        ];
+      })) bqn386
+
       j uiua
 
       lean4
