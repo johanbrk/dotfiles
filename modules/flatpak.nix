@@ -7,6 +7,14 @@
   modules.flatpak.home = {inputs, config, ...}: {
     imports = [ inputs.flatpaks.homeModules.default ];
 
+    home.persistence."/persistent" = {
+      directories = [
+        # Stateful flatpak data.
+        ".local/share/flatpak"
+        ".var/app"
+      ];
+    };
+
     # Configure flatpak packages.
     services.flatpak = {
       enable = true;

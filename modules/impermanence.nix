@@ -57,10 +57,6 @@
 
           ".local/state/wireplumber" # Persist volume information.
 
-          # Stateful flatpak data.
-          ".local/share/flatpak"
-          ".var/app"
-
           # Opensnitch-ui configuration.
           ".config/opensnitch"
 
