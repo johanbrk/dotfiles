@@ -43,6 +43,7 @@
         puni
         move-text
         beframe
+        phi-search
 
         # Integration with direnv.
         envrc

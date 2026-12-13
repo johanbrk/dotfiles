@@ -27,6 +27,13 @@
   ;; Reverse regions, which acts like transpose-regions for 2 regions.
   (:map mc/keymap ("M-T" . mc/reverse-regions)))
 
+;; Isearch alternative that works with multiple-cursors.
+(use-package phi-search
+  :after multiple-cursors
+  :bind (:map mc/keymap
+         ("C-s" . phi-search)
+         ("C-r" . phi-search-backwards)))
+
 ;; Wgrep is a powerful grep editing plugin.
 (use-package wgrep)
 
