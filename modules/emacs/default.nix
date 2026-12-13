@@ -99,7 +99,6 @@
         anki-editor
 
         # Themes.
-        doom-themes
         base16-theme
         org-superstar
         ligature
