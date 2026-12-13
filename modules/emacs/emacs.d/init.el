@@ -67,7 +67,7 @@
 (load-file (user-file "completion.el"))
 
 ;; Configuration that improves the Emacs editing experience.
-(load-file (user-file "edition.el"))
+(load-file (user-file "editing.el"))
 
 ;; Lsp and programming language support related configuration.
 (load-file (user-file "lsp.el"))
