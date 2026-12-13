@@ -1,7 +1,28 @@
+
 {...}: {
-  modules.librewolf.home = {pkgs, inputs, ...}: {
-    # Librewolf/Firefox require their state to be saved to behave.
-    home.persistence."/persistent".directories = [ ".librewolf" ];
+  modules.browsers.home = {pkgs, inputs, ...}: {
+    home.packages = [
+      # Brave Origin with desktop sandboxing.
+      (pkgs.mkBwrapper ( {config, ...}: {
+        imports = [ pkgs.bwrapperPresets.desktop ];
+
+        app = {
+          package = pkgs.brave-origin;
+          runScript = "brave-origin";
+        };
+
+        sockets.x11 = false;
+        mounts.readWrite = [ "$HOME" "$HOME/.config/BraveSoftware/Brave-Origin" ];
+
+        fhsenv.performDesktopPostInstall = false;
+      }))
+    ];
+
+    # Browser state directory paths.
+    home.persistence."/persistent".directories = [
+      ".librewolf"
+      ".config/BraveSoftware/Brave-Origin"
+    ];
 
     programs.librewolf = {
       enable = true;
