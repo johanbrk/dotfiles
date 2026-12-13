@@ -85,5 +85,5 @@
 (load-file (user-file "org.el"))
 
 ;; Random configurations that do not fit the previous categories but provide minor improvements.
-(load-file (user-file "qol.el"))
+(load-file (user-file "extras.el"))
 
