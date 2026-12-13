@@ -1,11 +1,5 @@
 ;; -*- lexical-binding: t; -*-
 
-;; Setup which key.
-(use-package which-key
-  :config
-  (which-key-mode)                      ; Enable which-key
-  (which-key-setup-side-window-bottom))
-
 ;; Add completion preview.
 (use-package completion-preview
   :hook (after-init-hook . global-completion-preview-mode))
