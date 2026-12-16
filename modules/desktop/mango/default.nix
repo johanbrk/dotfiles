@@ -34,11 +34,14 @@
       settings = with config.lib.stylix.colors; {
         exec_once = [
           "${pkgs.swaybg}/bin/swaybg -i ${config.stylix.image}"
+          "${pkgs.xorg.xrdb}/bin/xrdb -merge ~/.Xresources"
         ];
 
         exec = [
           "${config.xdg.configHome}/mango/autostart.sh"
         ];
+
+        xwayland_ignore_scale = 1;
 
         root_color = "0x${base00}ff";
         border_color = "0x${base03}ff";

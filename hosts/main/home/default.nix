@@ -94,5 +94,7 @@
     ];
   };
 
+  xresources.properties = { "Xft.dpi" = 125; };
+
   home.stateVersion = "26.11";
 }
