@@ -40,7 +40,6 @@
         embark-consult
         expand-region
         orderless
-        puni
         move-text
         beframe
         phi-search

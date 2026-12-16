@@ -88,36 +88,6 @@
                 ((derived-mode-p 'eat-mode) '(0.618 . 0.382))
                 (t                          '(0.618 . 0.707))))))
 
-;; Puni allows for smarter parenthesis behavior.
-(use-package puni
-  :defer t
-  :init (puni-global-mode)
-  :config
-  (transient-define-prefix my/puni-actions ()
-    "Do interactive puni actions."
-    :transient-non-suffix 'leave
-    [["Quick Transformations"
-      ("z" "Copy list around point, and delete sexp around point."  puni-squeeze)
-      ("r" "Replace sexp around point with sexp at/or after point." puni-raise)
-      ("c" "Exchange application order of two closest outer forms." puni-convolute)
-      ("l" "Remove the delimiters of sexp around point."            puni-splice)
-      ("s" "Split the list around point into two sexps."            puni-split)
-      ("t" "Swap the sexp before and after point."                  puni-transpose)
-      ]
-     ["Expression Wrapping"
-      (";" "Wrap (sexp) " puni-wrap-round)
-      ("p" "Wrap [sexp]" puni-wrap-square)
-      ("." "Wrap {sexp}" puni-wrap-curly)
-      (">" "Wrap <sexp>" puni-wrap-angle)
-      ]
-     ["Slurping and Barfing"
-      ("f" "Engulf forward."    puni-slurp-forward  :transient t)
-      ("b" "Engulf backward."   puni-slurp-backward :transient t)
-      ("F" "Spit from infront." puni-barf-forward   :transient t)
-      ("B" "Spit from behind."  puni-barf-backward  :transient t)]])
-  :bind
-  ("C-c p" . my/puni-actions))
-
 (use-package tab-bar
   :custom
   (tab-bar-show t)
