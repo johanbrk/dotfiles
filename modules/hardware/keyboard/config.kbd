@@ -11,8 +11,8 @@
 (deflayer base
   grv  1    2    3    4    5    6    7    8    9    0    -    eql  bks
   @ecc   @q   @w   @e   r    t    y    u    @i   @o   @p   [    ]    \
-  @tbh   @a   @s   @d   @f   g    h    @j   @k   @l   @;   @ap  ent
-  lsft    @z   @x   @c   @v   b    @n   @m   @,   @.   /    rsft
+  @tbh   @a   @s   @d   @f   @g   @h   @j   @k   @l   @;   @ap  ent
+  lsft    @z   @x   @c   @v   @b   @n   @m   @,   @.   /    rsft
   lctl    met  @bka           @spc           @eta @prt rctl pgup up   pgdn
                                                             left down right)
 
@@ -51,8 +51,8 @@
 
 (defalias
   ;; Double use keys.
-  tbh (tap-hold-press   200 200 tab (multi met ctl alt sft))
-  ap  (tap-hold-release 200 200 apo (multi met ctl alt sft))
+  tbh (tap-hold-press   200 200 tab f16)
+  ap  (tap-hold-release 200 200 apo f16)
   eta (tap-hold-press   200 200 ent (layer-while-held symbols))
   bka (tap-hold-press   200 200 bks (layer-while-held symbols))
   ecc (tap-hold-press   0   200 esc ctl)
@@ -62,6 +62,8 @@
   s (tap-hold-release 200 200 s alt)
   d (tap-hold-release 200 200 d ctl)
   f (tap-hold-release 200 200 f sft)
+  g (tap-hold-release 200 200 g f17)
+  h (tap-hold-release 200 200 h f17)
   j (tap-hold-release 200 200 j sft)
   k (tap-hold-release 200 200 k ctl)
   l (tap-hold-release 200 200 l alt)
@@ -83,6 +85,7 @@
   o (tap-hold-release 200 200 o (multi ctl alt))
   p (tap-hold-release 200 200 p (multi met ctl))
   v (tap-hold-release 200 200 v (multi met alt))
+  b (tap-hold-release 200 200 b (multi f17 sft))
   n (tap-hold-release 200 200 n (multi met alt))
 
   mst (layer-switch base)

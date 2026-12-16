@@ -15,6 +15,30 @@
     };
   };
 
+  modules.kanata.home = {...}: {
+    home.file.".config/xkb/symbols/custom_hyper_alt".text = ''
+    partial modifier_keys
+    xkb_symbols "hyper_alt" {
+        replace key <FK16> { [ Hyper_L ] };
+        modifier_map Mod3 { Hyper_L };
+
+        // Reassign F17 (evdev 187 / <FK17>) to true Alt (Mod1 or Mod5)
+        replace key <FK17> { [ Alt_R ] };
+        modifier_map None { <FK17> };
+        modifier_map Mod5 { <FK17> };
+    };
+    '';
+
+    home.file.".config/xkb/rules/evdev".text = ''
+    ! include %S/evdev
+
+    ! option = symbols
+      custom:hyper_alt = +custom_hyper_alt(hyper_alt)
+    '';
+
+    home.keyboard.options = [ "custom:hyper_alt" ];
+  };
+
   modules.XCompose.home = {...}: {
     # Compose file.
     home.file.".XCompose" = {
