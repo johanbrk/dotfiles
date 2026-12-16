@@ -35,6 +35,9 @@
   (setq TeX-parse-self t)
 
   :bind
+  ("C-M-{" . backward-up-list)
+  ("C-M-}" . up-list)
+
   ;; Custom prefix map.
   (:prefix-map personal-map
                :prefix "C-z"
