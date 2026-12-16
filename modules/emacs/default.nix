@@ -103,13 +103,10 @@
         ligature
       ];
 
-      package = (pkgs.emacs-igc-pgtk.overrideAttrs (prev: {
+      package = (pkgs.emacs-igc.overrideAttrs (prev: {
         configureFlags = (prev.configureFlags or []) ++ [
-          "--without-x"
           "--without-compress-install"
-          "--without-xim"
           "--without-gconf"
-          "--without-xinput2"
           "--enable-link-time-optimization"
         ];
 
