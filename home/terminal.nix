@@ -19,7 +19,6 @@
     };
 
     settings = {
-      shell = "${config.programs.nushell.package}/bin/nu";
       kitty_mod = "super+ctrl+alt";
       disable_ligatures = "cursor";
       cursor_trail = 3;
@@ -58,24 +57,6 @@
 
   xdg.mimeApps.defaultApplications = {
     "application/pdf" = "org.pwmt.zathura.desktop";
-  };
-
-  # Carapace completes command arguments.
-  programs.carapace = {
-    enable = true;
-    enableNushellIntegration = true;
-  };
-
-  # Atuin improves the shell's awareness of context in history.
-  programs.atuin = {
-    enable = true;
-    enableNushellIntegration = true;
-  };
-
-  # Starship provides a pretty prompt for nushell.
-  programs.starship = {
-    enable = true;
-    enableNushellIntegration = true;
   };
 
   services.pueue.enable = true;
