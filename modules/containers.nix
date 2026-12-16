@@ -7,6 +7,8 @@
   };
 
   modules.containers.home = {pkgs, ...}: {
+    home.persistence."/persistent".directories = [ ".local/share/containers" ];
+
     home.packages = with pkgs; [
       distroshelf
       podman podman-tui
