@@ -20,6 +20,8 @@
 
       idris2
       idris2Packages.idris2Lsp idris2Packages.pack
+
+      rakudo zef
     ];
 
     # Enable direnv to automatically enter nix shell environments.
