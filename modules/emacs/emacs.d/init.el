@@ -53,12 +53,12 @@
   (native-comp-compiler-options '("-O3" "-march=x86-64-v3" "-mtune=native"))
 
   :hook
-  (prog-mode-hook . display-line-numbers-mode)
-  (prog-mode-hook . electric-pair-mode)
+  (prog-mode . display-line-numbers-mode)
+  (prog-mode . electric-pair-mode)
 
-  (after-make-frame-functions . my/setup-braille-font)
-  (after-make-frame-functions
-   . (lambda (frame) (set-frame-parameter frame 'alpha-background 85))))
+  (prog-mode . (lambda () (setq show-trailing-whitespace t)))
+
+  (after-make-frame-functions . my/setup-braille-font))
 
 ;; Configure packages related to more efficient navigation.
 (load-file (user-file "navigation.el"))
