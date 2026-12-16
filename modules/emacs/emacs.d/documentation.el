@@ -12,8 +12,5 @@
 (use-package eldoc-box
   :bind ("C-h ;" . #'eldoc-box-help-at-point))
 
-;; Setup which key.
-(use-package which-key
-  :config
-  (which-key-mode)                      ; Enable which-key
-  (which-key-setup-side-window-bottom))
+;; Setup help prefix command using embark.
+(setq prefix-help-command #'embark-prefix-help-command)
