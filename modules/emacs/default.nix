@@ -78,6 +78,7 @@
         # Terminal related packages.
         eat
         kkp
+        eshell-syntax-highlighting
 
         # Git.
         magit

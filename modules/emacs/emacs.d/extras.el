@@ -1,5 +1,18 @@
 ;; -*- lexical-binding: t; -*-
 
+(use-package eat
+  :hook
+  (eshell-load . eat-eshell-mode)
+  (eshell-load . eat-eshell-visual-command-mode)
+
+  :bind
+  ("C-c s t" . eat)
+  ("C-c s e" . eshell))
+
+;; Syntax highlighting for eshell.
+(use-package eshell-syntax-highlighting
+  :hook (eshell-mode . eshell-syntax-highlighting-mode))
+
 ;; ispell configuration.
 (use-package ispell
   :defer t
