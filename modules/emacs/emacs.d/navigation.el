@@ -65,18 +65,18 @@
 
     t)
 
-  (add-to-list 'avy-dispatch-alist '(?. . my/avy-action-embark))
-  (add-to-list 'avy-dispatch-alist '(?c . my/avy-action-multilple-cursors))
+  (add-to-list 'avy-dispatch-alist '(?\; . my/avy-action-embark))
+  (add-to-list 'avy-dispatch-alist '(?c  . my/avy-action-multilple-cursors))
 
   :bind
-  ("C-:" . avy-goto-char-2)
-
   ("M-g e" . avy-goto-word-0)
   ("M-g w" . avy-goto-word-1)
   ("M-g l" . avy-goto-line)
-  ("M-j" . avy-goto-char-timer)
+  ("M-j"   . avy-goto-char-timer)
 
-  :custom (avy-timeout-seconds 0.3))
+  (:map isearch-mode-map ("M-j" . avy-isearch))
+
+  :custom (avy-timeout-seconds 0.25))
 
 ;; Enable package for automatic split resizing.
 (use-package zoom
