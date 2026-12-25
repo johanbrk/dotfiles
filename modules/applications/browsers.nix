@@ -30,12 +30,25 @@
         imports = [ pkgs.bwrapperPresets.desktop ];
 
         app = {
+          id = "io.gitlab.librewolf-community";
+
           package = pkgs.librewolf;
           runScript = "librewolf";
         };
 
         sockets.x11 = false;
+        sockets.cups = true;
+
         mounts.readWrite = [ "$HOME/.librewolf" ];
+
+        # Fix librewolf multiple instances issue due to a lack of permissions.
+        dbus.session.owns = [
+          "io.gitlab.librewolf.*"
+          "io.gitlab.firefox.*"
+          "org.mpris.MediaPlayer2.firefox.*"
+        ];
+
+        dbus.session.talks = [ "org.gtk.vfs.*" ];
       };
 
       profiles.default = {

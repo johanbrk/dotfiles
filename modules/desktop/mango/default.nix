@@ -73,8 +73,8 @@
           "None,XF86AudioRaiseVolume,spawn,${config.programs.nushell.package}/bin/nu ${/${rootPath}/home/scripts/volume.nu} --inc"
           "None,XF86AudioLowerVolume,spawn,${config.programs.nushell.package}/bin/nu ${/${rootPath}/home/scripts/volume.nu} --dec"
 
-          "Super,b,spawn,${config.programs.librewolf.package}/bin/librewolf"
-          "Super+Shift,b,spawn,${config.programs.librewolf.package}/bin/librewolf --private-window"
+          "Super,b,spawn,librewolf"
+          "Super+Shift,b,spawn,librewolf --private-window"
         ];
       };
 
