@@ -55,6 +55,10 @@
   (explicit-shell-file-name (executable-find "nu"))          ; Find nushell executable for interactive
   (native-comp-compiler-options '("-O3" "-march=x86-64-v3" "-mtune=native"))
 
+  ;; Alt is 'M-' and Meta is 'A-'
+  (x-alt-keysym  'meta)
+  (x-meta-keysym 'alt)
+
   :hook
   (prog-mode . display-line-numbers-mode)
   (prog-mode . electric-pair-mode)
