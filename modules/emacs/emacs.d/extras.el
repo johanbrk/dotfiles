@@ -6,8 +6,9 @@
   (eshell-load . eat-eshell-visual-command-mode)
 
   :bind
-  ("C-c s t" . eat)
-  ("C-c s e" . eshell))
+  ("C-c s e" . eat)
+  ("C-c s s" . eshell)
+  ("C-c s c" . comint-run))
 
 ;; Syntax highlighting for eshell.
 (use-package eshell-syntax-highlighting
