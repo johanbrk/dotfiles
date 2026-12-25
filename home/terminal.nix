@@ -12,6 +12,16 @@
   programs.kitty = {
     enable = true;
 
+    package = pkgs.symlinkJoin {
+      name = "kitty-wayland-mods";
+      paths = [ pkgs.kitty ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/kitty \
+        --set KITTY_WAYLAND_DETECT_MODIFIERS 1
+      '';
+    };
+
     font = {
       name = "FiraCode Nerd Font Mono";
       package = pkgs.nerd-fonts.fira-code;

@@ -34,7 +34,7 @@
       settings = with config.lib.stylix.colors; {
         exec_once = [
           "${pkgs.swaybg}/bin/swaybg -i ${config.stylix.image}"
-          "${pkgs.xorg.xrdb}/bin/xrdb -merge ~/.Xresources"
+          "${pkgs.xrdb}/bin/xrdb -merge ~/.Xresources"
         ];
 
         exec = [

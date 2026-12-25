@@ -16,16 +16,20 @@
   };
 
   modules.kanata.home = {...}: {
+    # Setup Hyper and Meta, noting that kitty is a bit finicky
+    # with how modifier parts are assigned.
     home.file.".config/xkb/symbols/custom_hyper_alt".text = ''
     partial modifier_keys
     xkb_symbols "hyper_alt" {
+        modifier_map None { <LVL5>, ISO_Level5_Shift, <LVL3>, ISO_Level3_Shift, <META>, Meta_L, Meta_R };
         replace key <FK16> { [ Hyper_L ] };
-        modifier_map Mod3 { Hyper_L };
+        replace key <HYPR> { [ Hyper_L ] };
+        modifier_map Mod3 { <FK16>, <HYPR>, Hyper_L };
 
-        // Reassign F17 (evdev 187 / <FK17>) to true Alt (Mod1 or Mod5)
-        replace key <FK17> { [ Alt_R ] };
-        modifier_map None { <FK17> };
-        modifier_map Mod5 { <FK17> };
+        replace key <FK17> { [ Meta_L ] };
+        modifier_map Mod5 { <FK17>, Meta_L };
+
+        replace modifier_map Mod1 { <LALT>, <RALT>, Alt_L, Alt_R };
     };
     '';
 
