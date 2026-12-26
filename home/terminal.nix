@@ -93,14 +93,4 @@
 
   # Modern terminal file viewer.
   programs.bat.enable = true;
-
-  programs.newsboat = {
-    enable = true;
-
-    urls = [
-      { tags = [ "haskell" "functional programming" ];
-        url = "https://planet.haskell.org/rss20.xml";
-      }
-    ];
-  };
 }
