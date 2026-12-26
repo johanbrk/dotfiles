@@ -24,6 +24,9 @@
   ("C->" . 'mc/mark-next-like-this)
   ("C-<" . 'mc/mark-previous-like-this)
   ("C-c C-<" . 'mc/mark-all-like-this)
+
+  ("C-:" . 'mc/mark-all-dwim)
+
   ;; Reverse regions, which acts like transpose-regions for 2 regions.
   (:map mc/keymap ("M-T" . mc/reverse-regions)))
 

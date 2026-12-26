@@ -30,7 +30,9 @@
   ("M-o" . my/smart-open-line)             ; Vim-like open line.
 
   ("C-v" . my/scroll-half-up)
-  ("M-v" . my/scroll-half-down))
+  ("M-v" . my/scroll-half-down)
+
+  ("H-y" . copy-from-above-command))
 
 ;; Load transient package for custom keybind modes.
 (use-package transient)

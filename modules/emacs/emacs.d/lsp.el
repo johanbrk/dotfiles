@@ -60,7 +60,7 @@
 (use-package fuel
   :config
   ;; Redirect fuel to the correct factor directory.
-  (when-let ((factor-bin (file-truename (executable-find "factor"))))
+  (when-let* ((factor-bin (file-truename (executable-find "factor"))))
     (setq fuel-listener-factor-binary factor-bin)
     (setq fuel-factor-root-dir (expand-file-name "../../lib/factor" factor-bin))))
 
@@ -69,7 +69,8 @@
 
 ;; Remove Fira Code fonts when programming in BQN.
 (use-package bqn-mode
-  :custom (bqn-glyph-map-modifier "A-"))
+  :custom (bqn-glyph-map-modifier "A-")
+  :hook (bqn-mode . (lambda () (text-scale-set 2))))
 
 ;; Mode for kanata keyboard configuration.
 (use-package kanata-kbd-mode
