@@ -2,13 +2,19 @@
 
 ;; Use eglot as my lsp manager.
 (use-package eglot
-  :hook					; Add language hooks.
-  (haskell-mode . eglot-ensure)
-  (nix-ts-mode  . eglot-ensure)
+  :config
+  (defun my/eglot-dwim ()
+    "Enable eglot if it is not enabled, otherwise reconnect."
+    (interactive)
+    (if (eglot-managed-p)
+        (call-interactively #'eglot-reconnect)
+      (call-interactively #'eglot)))
 
   :custom
   (eglot-autoshutdown t) ; shutdown language server after closing last file.
-  (eglot-confirm-server-initiated-edits nil)) ; allow edits without confirmation.
+  (eglot-confirm-server-initiated-edits nil) ; allow edits without confirmation.
+
+  :bind ("C-c e c" . my/eglot-dwim))
 
 ;; Envrc automatically loads direnv environments in a per-buffer basis.
 (use-package envrc
@@ -47,9 +53,7 @@
 ;; Install mode for lean4 proof assistant.
 (use-package nael
   ;; Add hooks for lean4 files.
-  :hook
-  (nael-mode . eglot-ensure)
-  (nael-mode . abbrev-mode))
+  :hook (nael-mode . abbrev-mode))
 
 (use-package pdf-tools)
 
