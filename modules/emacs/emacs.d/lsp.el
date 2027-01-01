@@ -93,5 +93,12 @@
   (j-other-face ((t (:inherit font-lock-punctuation-face :foreground unspecified))))
   (j-verb-face ((t (:inherit font-lock-function-name-face :foreground unspecified))))
   (j-adverb-face ((t (:inherit font-lock-builtin-face :foreground unspecified))))
-  (j-conjunction-face ((t (:inherit font-lock-keyword-face :foreground unspecified)))))
+  (j-conjunction-face ((t (:inherit font-lock-keyword-face :foreground unspecified))))
+
+  :hook (inferior-j-mode
+         . (lambda ()
+             (setq-local comint-indirect-setup-function #'j-mode)
+             (setq-local comint-use-prompt-regexp            nil)
+             (setq-local comint-highlight-input              nil)
+             (comint-fontify-input-mode))))
 
