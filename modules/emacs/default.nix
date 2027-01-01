@@ -4,6 +4,13 @@
     nixpkgs.overlays = [
       inputs.emacs-overlay.overlays.default
     ];
+
+    # Override emacs overlay to github mirror due to upstream issues.
+    nixpkgs.config.gitConfig = {
+      url."https://github.com/emacsmirror/emacs".insteadOf = [
+        "https://https.git.savannah.gnu.org/git/emacs"
+      ];
+    };
   };
 
   modules.emacs.home = {pkgs, ...}: {
