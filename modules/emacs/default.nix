@@ -99,6 +99,9 @@
         try
         pdf-tools
 
+        # Debugging protocol.
+        dape
+
         # Latex.
         auctex
         cdlatex

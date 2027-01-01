@@ -22,6 +22,9 @@
 (use-package envrc
   :hook (after-init . envrc-global-mode))
 
+(use-package dape
+  :config (dape-many-windows 0))
+
 ;; Haskell mode configuration.
 (use-package haskell-mode)
 
