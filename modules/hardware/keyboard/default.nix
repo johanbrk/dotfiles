@@ -9,7 +9,7 @@
 
         extraDefCfg = ''
           process-unmapped-keys yes
-       concurrent-tap-hold yes
+          concurrent-tap-hold yes
         '';
       };
     };

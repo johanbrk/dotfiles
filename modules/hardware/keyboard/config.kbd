@@ -108,7 +108,7 @@
 
 (defvirtualkeys
   control (multi (layer-switch base) ctl)
-  altern (multi (layer-switch base) alt)
+  altern  (multi (layer-switch base) alt)
   control_alt (multi (layer-switch base) ctl alt)
 
   release_ctl (multi (layer-switch base) (on-press release-virtualkey control))
@@ -116,7 +116,7 @@
   release_ctl_alt (multi (layer-switch base) (on-press release-virtualkey control_alt)))
 
 (defchordsv2
-  (sft caps) caps 10 all-released ())
+  (sft caps) caps 15 all-released ())
 
 #|
 (deflayer qwerty
