@@ -21,7 +21,8 @@
       extraConfig = "$env.LS_COLORS = (vivid generate stylix)";
     };
 
-    programs.nix-index.enableNushellIntegration = true;
+    programs.nix-index.enable = true;
+    home.persistence."/persistent".directories = [ ".cache/nix-index" ];
 
     # Carapace completes command arguments.
     programs.carapace = {
@@ -31,12 +32,6 @@
 
     # Atuin improves the shell's awareness of context in history.
     programs.atuin = {
-      enable = true;
-      enableNushellIntegration = true;
-    };
-
-    # Starship provides a pretty prompt for nushell.
-    programs.starship = {
       enable = true;
       enableNushellIntegration = true;
     };
