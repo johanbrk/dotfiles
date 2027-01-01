@@ -4,7 +4,7 @@
 (use-package embark
   :bind* ("C-;"   . embark-act)
   :bind
-  ("M-."   . embark-dwim)
+  ("C-."   . embark-dwim)
   ("C-h B" . embark-bindings)
 
   ;; Add custom variable for embark indicator.
