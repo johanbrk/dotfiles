@@ -14,7 +14,9 @@
   (eglot-autoshutdown t) ; shutdown language server after closing last file.
   (eglot-confirm-server-initiated-edits nil) ; allow edits without confirmation.
 
-  :bind ("C-c e c" . my/eglot-dwim))
+  :bind ("C-c e c" . my/eglot-dwim)
+
+  :hook (eglot-managed-mode . (lambda () (eglot-inlay-hints-mode -1))))
 
 ;; Envrc automatically loads direnv environments in a per-buffer basis.
 (use-package envrc
