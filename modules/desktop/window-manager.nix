@@ -1,7 +1,7 @@
 {lib, ...}: {
   modules.wm.nixos = {...}: {
     options.stgs.user.wm = lib.mkOption {
-      type = lib.types.enum [ "mango" "sway" ];
+      type = lib.types.enum [ "mango" ];
       description = "Which window manager to enable.";
     };
 

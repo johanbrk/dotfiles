@@ -15,7 +15,7 @@
           default = "";
         }; in {
           layer = "top";
-          modules-left = [ "ext/workspaces" "sway/mode" "custom/mango_keymode" ];
+          modules-left = [ "ext/workspaces" "custom/mango_keymode" ];
           modules-center = [ "clock" ];
           modules-right = [ "tray" "idle_inhibitor" "wireplumber" "network" "battery" "custom/power" ];
 
@@ -24,11 +24,6 @@
           "clock" = {
             format = "{:%R - %d.%m.%Y}";
             tooltip-format = "{calendar}";
-          };
-
-          "sway/mode" = {
-            format = "{}";
-            max-length = 50;
           };
 
           "custom/mango_keymode" = {
